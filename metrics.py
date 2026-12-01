@@ -123,7 +123,7 @@ def auc_shuff(s_map,gt,other_map,splits=100,stepsize=0.1):
 
 	other_map_fixs = []
 	for j in zip(x,y):
-		other_map_fixs.append(j[0]*other_map.shape[0] + j[1])
+		other_map_fixs.append(j[0]*other_map.shape[1] + j[1])
 	ind = len(other_map_fixs)
 	assert ind==np.sum(other_map), 'something is wrong in auc shuffle'
 
@@ -145,7 +145,7 @@ def auc_shuff(s_map,gt,other_map,splits=100,stepsize=0.1):
 		r_sal_map = []
 		for k in i:
 
-			r_sal_map.append(s_map[k%s_map.shape[0]-1, int(k/s_map.shape[0])])
+			r_sal_map.append(s_map[k // s_map.shape[1], k % s_map.shape[1]])
 		# in these values, we need to find thresholds and calculate auc
 		thresholds = [0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]
 
